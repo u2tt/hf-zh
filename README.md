@@ -9,6 +9,9 @@
   <p>
     <a href="https://github.com/u2tt/hf-zh/blob/main/hf-zh.user.js"><img src="https://img.shields.io/badge/Userscript-1.0.0-4c8bf5?style=flat-square" alt="用户脚本版本 1.0.0"></a>
     <a href="https://github.com/u2tt/hf-zh/blob/main/hf-zh.user.js"><img src="https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square" alt="MIT 许可"></a>
+    <a href="https://github.com/u2tt/hf-zh/stargazers"><img src="https://img.shields.io/github/stars/u2tt/hf-zh?style=flat-square" alt="GitHub Stars"></a>
+    <a href="https://github.com/u2tt/hf-zh"><img src="https://img.shields.io/badge/Language-JavaScript-F7DF1E?style=flat-square" alt="JavaScript"></a>
+    <a href="https://huggingface.co"><img src="https://img.shields.io/badge/Site-Hugging%20Face-FFD21E?style=flat-square" alt="支持 Hugging Face"></a>
   </p>
 </div>
 
