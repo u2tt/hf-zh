@@ -1,59 +1,78 @@
-# Hugging Face 界面汉化
+<div align="center">
+  <h1>Hugging Face 界面汉化</h1>
+  <p>把 Hugging Face 的固定界面文字译成中文的用户脚本</p>
+  <p>
+    <a href="https://raw.githubusercontent.com/u2tt/hf-zh/main/hf-zh.user.js"><strong>安装脚本</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://huggingface.co">访问 Hugging Face</a>
+  </p>
+  <p>
+    <a href="https://github.com/u2tt/hf-zh/blob/main/hf-zh.user.js"><img src="https://img.shields.io/badge/Userscript-1.0.0-4c8bf5?style=flat-square" alt="用户脚本版本 1.0.0"></a>
+    <a href="https://github.com/u2tt/hf-zh/blob/main/hf-zh.user.js"><img src="https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square" alt="MIT 许可"></a>
+  </p>
+</div>
 
-把 huggingface.co 的界面文字换成中文的用户脚本。
+版本号与许可标注分别来自脚本头部的 `@version` 和 `@license`。项目是用户脚本，不是 Hugging Face 官方产品。
 
-![模型列表页](https://raw.githubusercontent.com/u2tt/hf-zh/main/screenshots/models.png)
+## 界面截图
 
-## 用途
+![Hugging Face 首页中文界面截图](screenshots/home.png)
 
-Hugging Face 只有英文界面，导航和筛选、排序、详情页的按钮都是英文，第一次用得逐个对照。
+*首页汉化示例。*
 
-这个脚本把这些固定文字换成中文。页面结构、样式和正文内容都不动，只在本地改文字节点，不发网络请求，用 @grant none 运行。
+![Hugging Face 模型列表中文界面截图](screenshots/models.png)
 
-## 覆盖范围
+*模型列表页汉化示例。*
 
-- 顶部导航，以及悬停展开的任务分类和参数档位
-- 搜索框提示、搜索结果页的筛选
-- 列表页左侧筛选面板（任务 / 库 / 语言 / 许可证 / 模态 / 大小 / 格式）
-- 排序下拉的全部选项，和按钮上显示的当前选项
-- 数量和相对时间（1,521,138 空间 / 更新 2 天前 / 上月下载量 469,056）
-- 模型页（标签页 / 点赞数和下载量 / 部署按钮 / 使用此模型下拉 / 模型树）
-- 数据集页（数据集查看器 / 划分与子集的标签 / 列统计 / 分页）
-- 空间页（分类导航 / 卡片角标：运行于 ZeroGPU、智能体、精选、运行中、已暂停 / 本周精选）
-- 定价页、文档侧栏、社区帖子、Learn、博客列表、组织页、登录注册页、页脚，以及网页标题
+![Hugging Face 数据集页中文界面截图](screenshots/dataset.png)
+
+*数据集页面汉化示例。*
+
+![Hugging Face Spaces 列表中文界面截图](screenshots/spaces.png)
+
+*Spaces 列表页汉化示例。*
+
+![Hugging Face 定价页中文界面截图](screenshots/pricing.png)
+
+*定价页面汉化示例。*
+
+## 项目用途
+
+Hugging Face 的导航、筛选和排序等界面固定文案以英文为主。本脚本在浏览器页面中把收录的界面文字替换为中文，便于阅读和使用；不会改写服务端数据。
+
+## 功能
+
+- 翻译导航、搜索提示、筛选项、排序选项和分页等界面文字。
+- 覆盖模型、数据集、Spaces、定价、文档、社区与组织等页面的部分界面文案。
+- 处理部分动态文本，例如相对时间、数量和带计数的标签。
+- 跟随 Hugging Face 的单页应用页面更新重新扫描界面。
+- 左下角按钮或 `Alt+Z` 可关闭汉化。当前实现会恢复已追踪的文本节点；部分元素属性和页面标题可能仍保持已翻译状态，刷新页面后恢复。
+
+## 隐私
+
+脚本通过 `@grant none` 运行，不加载远程代码，也不主动发起网络请求或上传数据。它只在当前页面本地处理文字，并用浏览器 `localStorage` 中的 `hf-zh:enabled` 项记住开关状态（`1` 为开启，`0` 为关闭）。
 
 ## 安装与使用
 
-先装 Tampermonkey 或 Violentmonkey，再点页面上的「安装此脚本」。手动安装的做法是打开 hf-zh.user.js 复制全文，在脚本管理器里新建脚本，粘贴覆盖后保存。
+1. 先安装 Tampermonkey、Violentmonkey 等用户脚本管理器。
+2. 点击页面顶部的「安装脚本」，在管理器中确认安装；也可以打开 [`hf-zh.user.js`](https://github.com/u2tt/hf-zh/blob/main/hf-zh.user.js)，复制源码并在管理器中新建脚本。
+3. 打开支持的站点，脚本会自动运行。支持域名以脚本头部的 `@match` 为准：`huggingface.co`、`www.huggingface.co`、`hf.co`、`*.hf.co` 和 `hf-mirror.com`。
 
-打开 huggingface.co 就会生效，首屏大约 400 毫秒翻译完。左下角有圆形按钮，也可以按 Alt+Z，切到英文或切回中文，选择记在 localStorage 里，刷新后保持。切到英文时，被改过的文字还原成原文。
+左下角显示「中」时汉化已开启，点击按钮或按 `Alt+Z` 可切换。选择会保存在本地，刷新后仍保留。
 
-huggingface.co 打不开时可以用 hf-mirror.com，界面是同一套，脚本在这个域名下也生效。
+## 开发
 
-Chrome、Edge、Firefox 测过。Safari 需要 Userscripts 一类的扩展。
+仓库当前公开的用户脚本文件是 [`hf-zh.user.js`](hf-zh.user.js)，固定词条位于 `DICT`，动态文本规则位于 `rules()`。仓库未包含独立构建流程或自动化测试；发现漏译时可通过 Issues 提交页面地址和建议译法。
 
-## 说明
+## 已知限制
 
-正文是有意保留英文的。模型卡和数据集卡里的 README、许可证全文属于内容，翻过之后术语对不上原文。仓库名、机构名、库名、论文标题和数据集列名属于专有名词，翻了以后没法复制去搜索。代码块改一个字就可能报错，图表和 Canvas 里的文字不是网页文本，脚本取不到。
+- 采用整段文本匹配；文本节点短于 2 或长于 90 个字符、属性值长于 90 个字符时会跳过，站点新增或改写的文案也可能仍显示英文。
+- 有意跳过代码、模型/数据集卡正文、README 等内容区域；图表或 Canvas 内的文字也不属于可处理的网页文本。
+- 登录后的账单、访问令牌等设置页面覆盖较少。
+- 移动端与触屏环境尚未验证。
 
-登录后的部分设置页（账单、访问令牌）需要账号才能打开，这一块覆盖得少。
+## 反馈与许可
 
-脚本只做整段文本完全相等的匹配，对不上就保持英文。有些汉化脚本拿英文原文当正则做子串替换，会出现「Most 喜欢」这类半截中文，README 正文也会被改坏。构建时会检查词条重复，重复直接报错退出。
+发现漏译或错译，请在 [GitHub Issues](https://github.com/u2tt/hf-zh/issues) 提交页面地址、原文和建议译法。
 
-## 版本
-
-1.0.0 是首个版本，729 条词条。
-
-- 覆盖导航、筛选、排序、模型页、数据集页、空间页、定价页、文档、搜索页
-- 相对时间、带单位的数量、带计数的标签由规则处理
-- 支持单页应用切换，按 Alt+Z 关闭并还原
-
-## 反馈
-
-词典用 Playwright 注入脚本，走真实网络访问 17 个页面统计过：首页 686 条中文，模型列表 527，数据集列表 435，空间列表 527，模型页 445，数据集页 317，定价页 832，文档 602，组织页 671。剩下的英文主要是仓库名、机构名、论文标题、帖子正文，还有登录页的 Cloudflare 人机验证。
-
-漏翻或者翻错，请在 GitHub 提 issue，带上页面地址和那句英文：https://github.com/u2tt/hf-zh/issues
-
-许可 MIT，与 Hugging Face 官方无关。问题也欢迎直接提在 GitHub。
-
-![空间列表](https://raw.githubusercontent.com/u2tt/hf-zh/main/screenshots/spaces.png)
+许可为 MIT（见脚本头部）。本项目与 Hugging Face 官方无关。
